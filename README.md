@@ -33,4 +33,4 @@ Add a cat by adding a line to `cats.json`, then run `python tools/draw.py` to dr
 
 GIFs are linked from [The Cat API](https://thecatapi.com) and [CATAAS](https://cataas.com), not stored here. They belong to their owners.
 
-Lettering: [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) and [Grandstander](https://fonts.google.com/specimen/Grandstander), both under the SIL Open Font License.
+Lettering: [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) under the SIL Open Font License.

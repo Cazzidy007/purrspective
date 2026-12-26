@@ -23,7 +23,7 @@ def font(name, file):
     return f"@font-face{{font-family:{name};src:url(data:font/woff2;base64,{data})}}"
 
 
-CSS = (font("Bagel", "bagel-fat-one-latin-400-normal.woff2") + font("Grand", "grandstander-latin-700-normal.woff2") +
+CSS = (font("Bagel", "bagel-fat-one-latin-400-normal.woff2") +
        "*{margin:0;box-sizing:border-box}body{width:600px}#p{width:600px;position:relative;overflow:hidden}")
 
 # fur, ear/patch, inner ear, nose, eyes
@@ -116,8 +116,7 @@ def bottom(cat, i):
 <circle cx="300" cy="54" r="13" fill="none" stroke="#D99A1C" stroke-width="6"/></svg>
 <div style="display:inline-block;margin-top:-8px;background:#FFD252;border:5px solid #D99A1C;border-radius:44px;padding:10px 30px 9px;font:27px/1.15 Bagel;color:{INK};max-width:520px;transform:rotate({-2 if len(cat['title']) % 2 else 2}deg)">{escape(cat['title'])}</div>
 <div style="font:{size}px/1.12 Bagel;color:{fg};padding:30px 34px 0;text-wrap:balance">{escape(cat['thought'])}</div>
-<svg width="600" height="36" style="display:block;margin:22px auto 8px">{paws}</svg>
-<div style="font:19px/1.3 Grand;color:{fg}">A real cat, online since at least {cat['year']}</div></div>"""
+<svg width="600" height="36" style="display:block;margin:22px auto 8px">{paws}</svg></div>"""
 
 
 def main(only=None):
