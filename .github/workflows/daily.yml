@@ -1,0 +1,40 @@
+name: Daily cat
+on:
+  schedule:
+    # GitHub often starts these late or skips one, so there are several. Only the first one of the day sends.
+    - cron: "23 12 * * *"   # 6:23 am in Austin in winter, 7:23 am in summer
+    - cron: "37 13 * * *"
+    - cron: "41 14 * * *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Test a date (YYYY-MM-DD). Empty means today."
+        required: false
+permissions:
+  contents: write
+concurrency: daily-cat
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}   # always the newest last-sent.txt
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Send
+        env:
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          DAY: ${{ inputs.day }}
+        run: |
+          if [ -n "$DAY" ]; then python purrspective.py send "$DAY"; else python purrspective.py daily; fi
+      - name: Remember that today is done
+        # Stops a second email. The daily commit also keeps GitHub from pausing the schedule.
+        run: |
+          [ -f last-sent.txt ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add last-sent.txt
+          git diff --cached --quiet || (git commit -m "Cat delivered $(cat last-sent.txt)" && git pull --rebase && git push)
